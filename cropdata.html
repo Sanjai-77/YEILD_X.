@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YEILD_X - Crop Data</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7fb;
+    }
+    header {
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    h2 {
+      color: #2575fc;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    table th, table td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    table th {
+      background: #2575fc;
+      color: white;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 16px;
+      background: #2575fc;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .back-btn:hover {
+      background: #1a5ed6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Crop Data</h1>
+    <p>Randomly generated soil & crop insights</p>
+  </header>
+
+  <div class="container">
+    <h2>Soil & Crop Statistics</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Crop</th>
+          <th>Soil pH</th>
+          <th>Moisture (%)</th>
+          <th>Temperature (°C)</th>
+          <th>Predicted Yield (kg/acre)</th>
+        </tr>
+      </thead>
+      <tbody id="cropTable">
+      </tbody>
+    </table>
+    <a href="home.html" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+
+  <script>
+    // Sample random crops
+    const crops = ["Wheat", "Rice", "Corn", "Sugarcane", "Cotton", "Tomato", "Potato"];
+    
+    // Function to generate random values
+    function randomValue(min, max) {
+      return (Math.random() * (max - min) + min).toFixed(1);
+    }
+
+    const table = document.getElementById("cropTable");
+
+    for (let i = 0; i < 5; i++) {
+      const crop = crops[Math.floor(Math.random() * crops.length)];
+      const row = `
+        <tr>
+          <td>${crop}</td>
+          <td>${randomValue(5.5, 7.5)}</td>
+          <td>${randomValue(20, 80)}</td>
+          <td>${randomValue(18, 35)}</td>
+          <td>${randomValue(800, 3000)}</td>
+        </tr>
+      `;
+      table.innerHTML += row;
+    }
+  </script>
+</body>
+</html>

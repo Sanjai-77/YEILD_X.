@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YEILD_X - Manage Fields</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4f7fb; }
+    header { background: linear-gradient(135deg, #2575fc, #6a11cb); color:white; padding:20px; text-align:center; }
+    .container { max-width:900px; margin:30px auto; background:#fff; padding:25px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+    h2 { color:#2575fc; margin-bottom:20px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { border:1px solid #ddd; padding:12px; text-align:center; }
+    th { background:#2575fc; color:white; }
+    .back-btn { display:inline-block; margin-top:20px; padding:10px 16px; background:#2575fc; color:white; border-radius:8px; text-decoration:none; }
+    .back-btn:hover { background:#1a5ed6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌱 Manage Fields</h1>
+    <p>Overview of your farm plots</p>
+  </header>
+
+  <div class="container">
+    <h2>Field Details</h2>
+    <table id="fieldTable">
+      <thead>
+        <tr>
+          <th>Field ID</th>
+          <th>Crop</th>
+          <th>Area (acres)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <a href="home.html" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+
+  <script>
+    const crops = ["Wheat", "Rice", "Corn", "Cotton", "Soybean"];
+    const statuses = ["Active", "Harvesting Soon", "Planted", "Fallow"];
+
+    function random(min,max){ return (Math.random()*(max-min)+min).toFixed(1); }
+
+    const tbody = document.querySelector("#fieldTable tbody");
+    for(let i=1;i<=5;i++){
+      let row = `
+        <tr>
+          <td>F-${i}</td>
+          <td>${crops[Math.floor(Math.random()*crops.length)]}</td>
+          <td>${random(2,15)}</td>
+          <td>${statuses[Math.floor(Math.random()*statuses.length)]}</td>
+        </tr>`;
+      tbody.innerHTML += row;
+    }
+  </script>
+</body>
+</html>

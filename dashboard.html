@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YEILD_X - Dashboard</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+    .navbar {
+      background: #2575fc;
+      padding: 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .navbar .logo { font-size: 20px; font-weight: bold; }
+    .navbar .nav-links { list-style: none; display: flex; gap: 15px; }
+    .navbar .nav-links li a { color: white; text-decoration: none; }
+
+    .dashboard-container {
+      padding: 30px;
+    }
+    .dashboard-container h1 {
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h2 {
+      margin: 10px 0;
+      color: #2575fc;
+    }
+    .table-section {
+      margin-top: 40px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #2575fc;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">YEILD_X</div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="cropdata.html">Crop Data</a></li>
+      <li><a href="managefields.html">Manage Fields</a></li>
+      <li><a href="trackgrowth.html">Track Growth</a></li>
+      <li><a href="airecommend.html">AI Tools</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Dashboard -->
+  <div class="dashboard-container">
+    <h1>📊 Dashboard Overview</h1>
+
+    <!-- Summary Cards -->
+    <div class="cards">
+      <div class="card">
+        <h2>🌱 120 Acres</h2>
+        <p>Total Managed Fields</p>
+      </div>
+      <div class="card">
+        <h2>📈 85%</h2>
+        <p>Crop Health</p>
+      </div>
+      <div class="card">
+        <h2>💧 70%</h2>
+        <p>Irrigation Level</p>
+      </div>
+      <div class="card">
+        <h2>⚠️ 2 Alerts</h2>
+        <p>Pest/Disease Warnings</p>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-section">
+      <h2>🌾 Field Status</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Crop</th>
+            <th>Stage</th>
+            <th>Health</th>
+            <th>Expected Yield</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Field A</td>
+            <td>Wheat</td>
+            <td>Growth</td>
+            <td>Good</td>
+            <td>3.2 Tons</td>
+          </tr>
+          <tr>
+            <td>Field B</td>
+            <td>Rice</td>
+            <td>Harvesting</td>
+            <td>Excellent</td>
+            <td>5.1 Tons</td>
+          </tr>
+          <tr>
+            <td>Field C</td>
+            <td>Corn</td>
+            <td>Sowing</td>
+            <td>Average</td>
+            <td>2.5 Tons</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

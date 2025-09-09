@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YEILD_X - AI Recommendations</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4f7fb; }
+    header { background: linear-gradient(135deg, #2575fc, #6a11cb); color:white; padding:20px; text-align:center; }
+    .container { max-width:900px; margin:30px auto; background:#fff; padding:25px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+    h2 { color:#2575fc; margin-bottom:20px; }
+    ul { list-style: none; padding: 0; }
+    li { padding:12px; margin:10px 0; background:#f0f4ff; border-left:5px solid #2575fc; border-radius:6px; }
+    .back-btn { display:inline-block; margin-top:20px; padding:10px 16px; background:#2575fc; color:white; border-radius:8px; text-decoration:none; }
+    .back-btn:hover { background:#1a5ed6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💡 AI Recommendations</h1>
+    <p>Smart suggestions for better yield</p>
+  </header>
+
+  <div class="container">
+    <h2>Recommendations</h2>
+    <ul id="recommendList"></ul>
+    <a href="home.html" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+
+  <script>
+    const recs = [
+      "Irrigate field with 25mm water in the next 2 days.",
+      "Add Nitrogen fertilizer (Urea) within 3 days.",
+      "Pest risk detected: Spray organic pesticide soon.",
+      "Soil pH slightly acidic, apply lime treatment.",
+      "Expected rain in 48 hours, delay irrigation.",
+      "Harvest predicted in 20 days for optimal yield."
+    ];
+
+    const list = document.getElementById("recommendList");
+    for(let i=0;i<5;i++){
+      let rec = recs[Math.floor(Math.random()*recs.length)];
+      list.innerHTML += `<li>${rec}</li>`;
+    }
+  </script>
+</body>
+</html>

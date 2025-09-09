@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YEILD_X - Land Details</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .land-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2575fc;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #2575fc;
+      box-shadow: 0 0 8px rgba(37,117,252,0.4);
+      outline: none;
+    }
+
+    button {
+      background: #2575fc;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1a5ed6;
+    }
+
+    #map {
+      width: 100%;
+      height: 250px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <div class="land-container">
+    <h2>🌍 Enter Land Details</h2>
+    <form id="landForm">
+      <label>Enter Land Location:</label>
+      <input type="text" id="locationInput" placeholder="Enter land location manually">
+
+      <label>Or Choose Location on Map:</label>
+      <div id="map"></div>
+      <input type="text" id="mapLocation" placeholder="Selected coordinates" readonly>
+
+      <label>Land Area (in acres):</label>
+      <input type="number" name="area" placeholder="Land Area (in acres)" required>
+
+      <button type="submit">Save</button>
+    </form>
+    <div id="landMessage" class="message"></div>
+  </div>
+
+  <!-- Leaflet JS for map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Setup map
+    const map = L.map('map').setView([20.5937, 78.9629], 5); // India center
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+    map.on("click", function(e){
+      const { lat, lng } = e.latlng;
+      if(marker) marker.remove();
+      marker = L.marker([lat, lng]).addTo(map);
+      document.getElementById("mapLocation").value = `${lat}, ${lng}`;
+    });
+
+    // Save form
+    document.getElementById("landForm").addEventListener("submit", async function(e){
+      e.preventDefault();
+      const manualLocation = document.getElementById("locationInput").value;
+      const mapLocation = document.getElementById("mapLocation").value;
+      const area = e.target.area.value;
+      const username = localStorage.getItem("username");
+
+      const location = mapLocation ? mapLocation : manualLocation;
+
+      const res = await fetch("http://localhost:5000/land", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, location, area })
+      });
+
+      const msgBox = document.getElementById("landMessage");
+      if(res.ok){
+        msgBox.textContent = "✅ Land details saved successfully!";
+        msgBox.className = "message success";
+        setTimeout(() => window.location.href = "index.html", 2000);
+      } else {
+        msgBox.textContent = "❌ Error saving land details";
+        msgBox.className = "message error";
+      }
+    });
+  </script>
+</body>
+</html>

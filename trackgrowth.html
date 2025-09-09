@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YEILD_X - Track Growth</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4f7fb; }
+    header { background: linear-gradient(135deg, #2575fc, #6a11cb); color:white; padding:20px; text-align:center; }
+    .container { max-width:900px; margin:30px auto; background:#fff; padding:25px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+    h2 { color:#2575fc; margin-bottom:20px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { border:1px solid #ddd; padding:12px; text-align:center; }
+    th { background:#2575fc; color:white; }
+    .back-btn { display:inline-block; margin-top:20px; padding:10px 16px; background:#2575fc; color:white; border-radius:8px; text-decoration:none; }
+    .back-btn:hover { background:#1a5ed6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📈 Track Growth & Yield</h1>
+    <p>Plant growth stages & yield predictions</p>
+  </header>
+
+  <div class="container">
+    <h2>Growth Monitoring</h2>
+    <table id="growthTable">
+      <thead>
+        <tr>
+          <th>Crop</th>
+          <th>Stage</th>
+          <th>Height (cm)</th>
+          <th>Predicted Harvest (days)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <a href="home.html" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+
+  <script>
+    const crops = ["Wheat", "Rice", "Corn", "Tomato", "Potato"];
+    const stages = ["Seedling", "Vegetative", "Flowering", "Maturity"];
+
+    function random(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+    const tbody = document.querySelector("#growthTable tbody");
+    for(let i=0;i<5;i++){
+      let row = `
+        <tr>
+          <td>${crops[Math.floor(Math.random()*crops.length)]}</td>
+          <td>${stages[Math.floor(Math.random()*stages.length)]}</td>
+          <td>${random(10,150)}</td>
+          <td>${random(20,120)}</td>
+        </tr>`;
+      tbody.innerHTML += row;
+    }
+  </script>
+</body>
+</html>
